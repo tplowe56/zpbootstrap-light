@@ -20,10 +20,10 @@
 		<?php
 		printPageListWithNav('«', '»', false, true, 'pagination pagination-sm', NULL, true, 7);
 
-		if (isAlbumPage()) {
+		if (hasAlbums()) {
 			include('inc_print_album_thumb.php');
 		}
-		if (isImagePage()) {
+		if (hasImages()) {
 			include('inc_print_image_thumb.php');
 		}
 

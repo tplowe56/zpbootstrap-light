@@ -13,7 +13,7 @@ if (extensionEnabled('register_user')) {
 		<div class="row">
 			<div class="col-sm-offset-1 col-sm-10">
 				<div class="post">
-					<?php printRegistrationForm(); ?>
+					<?php registerUser::printForm(); ?>
 				</div>
 			</div>
 		</div>
