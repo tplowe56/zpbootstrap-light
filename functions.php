@@ -24,29 +24,48 @@ if (!OFFSET_PATH) {
 		}
 	}
 	
-	if ($isMobile) {
-		// set album thumb size and album thumb size for mobile device
-		setOption('zpB_album_thumb_width', 720, false);
-		setOption('zpB_album_thumb_height', 360, false);
+	/*
+	 * CHANGED FROM UPSTREAM zpBootstrap (zpBootstrap-light, 2026-11-27)
+	 *
+	 * Upstream switches thumbnail sizes by device:
+	 *   phones:          image thumb 350x350, album thumb 720x360
+	 *   tablets/desktop: image thumb 220x220, album thumb 360x180
+	 *
+	 * This fork uses the larger (phone) sizes for every device, because:
+	 *
+	 * 1. The cache manager cannot pre-build both sets. Its sizes come from the
+	 *    stored theme options (thumb_size = 220) and from themeoptions.php, which
+	 *    runs in the admin where this device check never happens. So the phone
+	 *    sizes were never pre-cached, and the first phone visitor to each page
+	 *    triggered image processing on the server.
+	 *
+	 * 2. The desktop sizes are too small for the layout. Image thumbs are
+	 *    col-sm-3 (about 260 CSS px wide in a 1170 px container), so a 220 px
+	 *    file is scaled UP by the browser and looks soft. On HiDPI ("retina")
+	 *    laptops and monitors it is worse. Album thumbs are col-sm-4 (about
+	 *    360 CSS px), so 360x180 is only sharp on 1x screens.
+	 *
+	 * 3. One set means fewer cached files per image (2 theme thumbs instead of 4)
+	 *    and matches what the cache manager builds, so no page view ever has to
+	 *    generate an image.
+	 *
+	 * Cost: desktop visitors download slightly larger thumbnails (a few KB each).
+	 *
+	 * Keep these values in sync with themeoptions.php (stored thumb options and
+	 * the cacheManager::addCacheSize() entries).
+	 *
+	 * Suggestion for upstream: either use one set like this, or register both
+	 * sets with the cache manager, or serve srcset so the browser picks the size.
+	 */
+	setOption('zpB_album_thumb_width', 720, false);
+	setOption('zpB_album_thumb_height', 360, false);
 
-		setOption('thumb_size', 350, false);
-		setOption('thumb_crop_width', 350, false);
-		setOption('thumb_crop_height', 350, false);
+	setOption('thumb_size', 350, false);
+	setOption('thumb_crop_width', 350, false);
+	setOption('thumb_crop_height', 350, false);
 
-		// set shorten title size
-		$zpB_shorten_title_size = 26;
-	} else {
-		// set album thumb size and album thumb size
-		setOption('zpB_album_thumb_width', 360, false);
-		setOption('zpB_album_thumb_height', 180, false);
-		
-		setOption('thumb_size', 220, false);
-		setOption('thumb_crop_width', 220, false);
-		setOption('thumb_crop_height', 220, false);
-
-		// set shorten title size
-		$zpB_shorten_title_size = 50;
-	}
+	// shortened news-title length still depends on the device (text only, no images)
+	$zpB_shorten_title_size = $isMobile ? 26 : 50;
 	
 	$_zp_page_check = 'my_checkPageValidity';
 
