@@ -12,6 +12,12 @@ Version 2.1
   display: none;
 }
 
+/* CHANGED FROM UPSTREAM: Zenphoto's admintoolbox.css moves the page down 32px for
+   logged-in users to make room for the toolbox. It is hidden, so close the gap. */
+body {
+  margin-top: 0 !important;
+}
+
 html {
   position: relative;
   min-height: 100%;
