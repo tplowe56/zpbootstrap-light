@@ -689,3 +689,12 @@ div.buttons button {
   animation-name: reveal;
   animation-direction: reverse;
 }
+
+/*
+ * CHANGED FROM UPSTREAM: upstream's 52px width is meant for the icon-only item;
+ * inside the dropdown it cut the Login/Logout row short, so the hover background
+ * stopped mid-word.
+ */
+.dropdown-menu > #admin {
+  width: auto;
+}
