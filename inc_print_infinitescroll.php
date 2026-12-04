@@ -1,10 +1,12 @@
 		<?php
+		// CHANGED FROM UPSTREAM: pass 2 (count album pages only). In current Zenphoto 1.7a builds
+		// hasImages() without it is never true, so no image thumbs show. Older builds ignore it.
 		if (hasAlbums()) {
 			$containerClass = '.album-wrap';
 			$itemClass = '.album-thumb';
 			$viewMoreText = i18n::gettext_th('View more albums');
 			$noMoreText = i18n::gettext_th('No more albums to display');
-		} else if (hasImages()) {
+		} else if (hasImages(2)) {
 			$containerClass = '.image-wrap';
 			$itemClass = '.image-thumb';
 			$viewMoreText = i18n::gettext_th('View more images');

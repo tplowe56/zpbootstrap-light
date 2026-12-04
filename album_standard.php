@@ -23,7 +23,9 @@
 		if (hasAlbums()) {
 			include('inc_print_album_thumb.php');
 		}
-		if (hasImages()) {
+		// CHANGED FROM UPSTREAM: pass 2 (count album pages only). In current Zenphoto 1.7a builds
+		// hasImages() without it is never true, so no image thumbs show. Older builds ignore it.
+		if (hasImages(2)) {
 			include('inc_print_image_thumb.php');
 		}
 
